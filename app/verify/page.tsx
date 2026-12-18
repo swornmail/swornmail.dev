@@ -173,7 +173,7 @@ export default function Verify() {
             </strong>{" "}
             It proves the connection came from somewhere inside the signed
             prefix. A shared-hosting tenant can publish a policy covering its
-            provider&rsquo;s entire aggregate. So unless you hold independent
+            provider&rsquo;s entire aggregate. Unless you hold independent
             evidence of control over the whole attested prefix (a
             reverse-DNS delegation rooted at that boundary, a provider
             authorisation, or applicable authenticated routing evidence),
@@ -255,7 +255,7 @@ export default function Verify() {
         </div>
         <p className={CAPTION}>
           The reference Postfix milter strips inbound AR fields at the boundary
-          for exactly this reason.
+          for this reason.
         </p>
 
         {/* ---------------------------------------------- dns */}
@@ -497,16 +497,12 @@ export default function Verify() {
           send more. Its argument is the token in base64url without padding;{" "}
           <C>=</C> or any character outside that alphabet is refused with{" "}
           <C>501 5.5.2</C>. The decoded token, the CBOR octets themselves, is
-          limited to 3072 octets by the reference verifiers. They compare the
-          length before any CBOR parsing and report a longer token as
-          malformed. With the reference libraries that check is always on and
-          has no setting, and the published vectors pin it: a token of exactly
-          3072 octets passes and a longer one is malformed. The published
-          draft&rsquo;s text does not state that limit yet. What it says about
-          size is a recommendation to whoever issues tokens: one with a
-          classical signature should not exceed 512 octets. A verifier written
-          from that text alone needs the 3072-octet check as well to agree
-          with the vectors. A 4096-octet line has room for 4088
+          limited to 3072 octets. A verifier compares the length before any
+          CBOR parsing and reports a longer token as malformed. The reference
+          libraries have no setting for this check, and the published vectors
+          pin it: a token of exactly 3072 octets passes and a longer one is
+          malformed. Separately, the draft recommends that a token with a
+          classical signature not exceed 512 octets. A 4096-octet line has room for 4088
           base64url characters, which is 3066 octets of token, so a token that
           arrives in one <C>SWORN</C> command never reaches it.
         </p>

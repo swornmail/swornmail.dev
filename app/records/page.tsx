@@ -137,8 +137,8 @@ export default function Records() {
             signature. This is a looser test than canonical point encoding.
             The published vectors accept two encodings that RFC 8032 section
             5.1.3 rejects: a <C>y</C> coordinate that is not reduced (
-            <C>p + 3</C>), and <C>x = 0</C> with the sign bit set. So one
-            point can have more than one accepted 32-octet encoding, though
+            <C>p + 3</C>), and <C>x = 0</C> with the sign bit set. One
+            point can therefore have more than one accepted 32-octet encoding, though
             each encoding has only one base64 spelling.
           </li>
         </ul>
@@ -378,7 +378,7 @@ export default function Records() {
         </ul>
         <p className={CAPTION}>
           The character rules are stated as octets on purpose: what counts as
-          &ldquo;whitespace&rdquo; is exactly where independent parsers tend to
+          &ldquo;whitespace&rdquo; is where independent parsers tend to
           disagree, and a disagreement here would be a disagreement about a
           security decision.
         </p>
