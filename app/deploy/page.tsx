@@ -224,7 +224,7 @@ export default function Deploy() {
             {"\n"}
             <span className="tok-c">$?</span> 1{"\n\n"}
             <span className="tok-c">
-              # the policy genrecord actually published, still in testing mode
+              # the policy genrecord published, still in testing mode
             </span>
             {"\n"}
             <span className="tok-c">$</span> sworn verify $TOKEN --ip
@@ -261,7 +261,7 @@ export default function Deploy() {
           Watch your traffic in testing mode for as long as you like. When the
           results look right, re-run <C>genrecord</C> with{" "}
           <C>--testing=false</C> and publish the updated policy record. That one
-          change is the moment the oath is taken. It is entirely yours to make,
+          change is the moment the oath is taken. You decide when to make it,
           and you can reverse it by republishing <C>t=y</C>.
         </p>
 

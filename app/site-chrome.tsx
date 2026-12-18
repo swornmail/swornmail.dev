@@ -4,7 +4,7 @@ import { ThemeToggle } from "./theme-toggle";
 /**
  * Page metadata built from the same PAGE constant the TechArticle schema
  * reads. Next replaces a nested `openGraph` object wholesale rather than
- * merging it with the layout's, so every field is restated here — a page that
+ * merging it with the layout's, so every field is restated here: a page that
  * set only its title would still share as the site root.
  */
 export function pageMetadata({
@@ -28,7 +28,7 @@ export function pageMetadata({
 
 /* Shared class strings, named because they encode a decision rather than to
    save characters. Kept identical to swornmail.com so the two sites read as
-   one system — a reader moving from the advocacy site to the reference should
+   one system: a reader moving from the advocacy site to the reference should
    not feel a seam. */
 export const WRAP = "mx-auto w-full max-w-[78rem] px-[1.1rem] sm:px-6";
 export const PROSE = "max-w-[38rem]";

@@ -5,8 +5,8 @@ non-normative: the Internet-Draft is the normative text, and where this site
 disagrees with it the draft wins and the page is a bug.
 
 Next.js static export, Tailwind, published to Cloudflare Pages by GitHub
-Actions on merge to `main` — the same stack, design tokens and guards as
-`swornmail.com`, deliberately, so the two read as one system.
+Actions on merge to `main`. It uses the same stack, design tokens and guards
+as `swornmail.com`, so the two read as one system.
 
 ```sh
 npm install
@@ -16,26 +16,26 @@ npm run build    # static export into out/
 
 ## Deploying
 
-CI publishes on every merge to `main` (`.github/workflows/deploy.yml`). Prefer
-that path always.
+CI publishes on every merge to `main` (`.github/workflows/deploy.yml`). Use
+that path.
 
 **Never run `wrangler pages deploy out` from this working copy.** Local
-development sessions can leave editor and tooling state inside `out/` — it is
+development sessions can leave editor and tooling state inside `out/`. It is
 git-ignored, so it never reaches the repository, but `wrangler pages deploy`
 publishes whatever sits in the given directory on disk, not what git tracks.
 Its behaviour toward dot-directories has not been verified, and this is not
 the place to find out by testing in production. `deploy.yml` fails the build
 if `out/` contains a dotfile or dot-directory for the same reason.
 
-If a local deploy is ever genuinely necessary, run `rm -rf out && npm run
-build` immediately beforehand and confirm `find out -name '.*'` prints
+If you need a local deploy, run `rm -rf out && npm run build` first
+and confirm `find out -name '.*'` prints
 nothing before invoking wrangler.
 
 ## Pages
 
 | Path | What |
 |---|---|
-| `/` | What SwornMail is, and what it deliberately does not do |
+| `/` | What SwornMail is, and what it does not do |
 | `/deploy/` | Operator guide: keygen, genrecord, publish, verify, leaving testing mode |
 | `/milter/` | Receiver guide: the reference milter with Postfix, kept fail-open |
 | `/rspamd/` | Receiver guide: the rspamd module, and the config that removes forged results |
@@ -48,7 +48,7 @@ nothing before invoking wrangler.
 Every technical claim was checked against the draft or the tooling, not
 written from memory:
 
-- Record tags, parsing rules and prefix constraints (/32–/64, canonical, within
+- Record tags, parsing rules and prefix constraints (/32 to /64, canonical, within
   `2000::/3`) read from `draft-kafedzhy-swornmail-01.md` and confirmed against
   `MinPrefixLen`/`MaxPrefixLen` in the Go reference.
 - The result table is the draft's own table.
@@ -92,15 +92,5 @@ heading-level jumps, one `h1` per page, and every text/background pair at
   welcome.
 - `security.txt` (RFC 9116): served at `/.well-known/security.txt` by a 200
   rewrite in `_redirects`, because `deploy.yml` fails on any dot-directory in
-  `out/`. **Its `Expires` field (2027-09-01) must be moved forward before
-  then**, or scanners will treat it as stale.
-
-## Deployment state
-
-Published to Cloudflare Pages by GitHub Actions on merge to `main`, the same
-stack and the same guards as `swornmail.com`. The two sites share `globals.css`,
-the token palette and the component classes deliberately: they should read as
-one system.
-
-This site is non-normative. The Internet-Draft is the contract, and where a page
-here disagrees with the draft, the page is the bug.
+  `out/`. **Move its `Expires` field (2027-09-01) forward before that
+  date**, or scanners will treat it as stale.
