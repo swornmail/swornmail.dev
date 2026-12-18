@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   // Declared explicitly because `trailingSlash: true` means /deploy and
   // /deploy/ both resolve; without this a crawler picks its own winner.
   alternates: { canonical: "/" },
-  title: "SwornMail documentation — IPv6 prefix attestation for SMTP",
+  title: "SwornMail documentation: IPv6 prefix attestation for SMTP",
   description:
     "Reference documentation for the SwornMail protocol: DNS record format, verification and result codes, operator deployment, and the reference implementations.",
   // No image is referenced on purpose: a preview fetcher pulling an image is
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://swornmail.dev/",
-    title: "SwornMail documentation — IPv6 prefix attestation for SMTP",
+    title: "SwornMail documentation: IPv6 prefix attestation for SMTP",
     description:
       "DNS record format, verification and result codes, operator deployment, and the reference implementations.",
   },

@@ -22,7 +22,7 @@ import type { Metadata } from "next";
 // TechArticle schema both read it, so they cannot drift apart.
 const PAGE = {
   path: "/verify/",
-  title: "Verification and results — SwornMail documentation",
+  title: "Verification and results | SwornMail documentation",
   description:
     "The five SwornMail result values, what causes each, and the rules a receiver must follow when acting on them.",
 };
@@ -66,7 +66,7 @@ export default function Verify() {
             </th>
             <td>
               No <C>v=SWORN1</C> policy or key record, NXDOMAIN, an
-              unimplemented <C>k=</C>, or — in Mode 1 — no confirming operator
+              unimplemented <C>k=</C>, or (in Mode 1) no confirming operator
               found.
             </td>
           </tr>
@@ -96,7 +96,7 @@ export default function Verify() {
               <C>temperror</C>
             </th>
             <td>
-              DNS timeout or SERVFAIL, or — in Mode 1 — the discovery query
+              DNS timeout or SERVFAIL, or (in Mode 1) the discovery query
               budget exhausted.
             </td>
           </tr>
@@ -140,7 +140,7 @@ export default function Verify() {
           </li>
           <li>
             <C>policy.observed</C> is the connecting address masked to /64:
-            what this connection actually corroborated. It comes from the
+            what this connection corroborated. It comes from the
             connection, never from anything the claimant wrote.
           </li>
         </ul>
@@ -155,9 +155,8 @@ export default function Verify() {
           Reputation semantics
         </h2>
         <p className={PROSE}>
-          These are the rules that make the protocol safe to deploy. They are
-          the part most likely to be got wrong by an implementer optimising for
-          the obvious.
+          These rules make the protocol safe to deploy, and they are the part
+          an implementer is most likely to get wrong.
         </p>
 
         <h3 className={H3} id="on-pass">
@@ -175,9 +174,9 @@ export default function Verify() {
             It proves the connection came from somewhere inside the signed
             prefix. A shared-hosting tenant can publish a policy covering its
             provider&rsquo;s entire aggregate. So unless you hold independent
-            evidence of control over the whole attested prefix — a
+            evidence of control over the whole attested prefix (a
             reverse-DNS delegation rooted at that boundary, a provider
-            authorisation, or applicable authenticated routing evidence —
+            authorisation, or applicable authenticated routing evidence),
             scope both credit and blame to the claimant domain and the observed
             /64, or finer. Do not let the claim reach the provider&rsquo;s
             domain, neighbouring /64s, or the aggregate as an IP-only identity.
@@ -225,8 +224,8 @@ export default function Verify() {
           None of these results may be treated as worse than <C>none</C> for
           reputation or delivery. Absence of attestation must not worsen
           treatment relative to the receiver&rsquo;s existing unattested-IPv6
-          policy. This is design goal 1 — <strong>fail-open</strong> — and it is
-          what makes deploying SwornMail safe for a sender and for a receiver
+          policy. This is design goal 1, <strong>fail-open</strong>, and it is
+          what makes SwornMail safe for a sender to deploy and for a receiver
           to enable.
         </p>
 
@@ -247,8 +246,8 @@ export default function Verify() {
         </h2>
         <div className={NOTE_FLAG}>
           <p className={PROSE}>
-            An inbound <C>sworn=</C> result is trivially spoofable — it is just
-            a header field. Per RFC 8601 §5, an ADMD border MTA{" "}
+            An inbound <C>sworn=</C> result is easy to spoof: it is only a
+            header field. Per RFC 8601 §5, an ADMD border MTA{" "}
             <strong>must</strong> delete or rename any pre-existing{" "}
             <C>Authentication-Results</C> field claiming its own authserv-id.
             A result must not survive the trust boundary unexamined.
@@ -330,7 +329,7 @@ export default function Verify() {
           </li>
         </ol>
         <p className={`${PROSE} mt-4`}>
-          So a PTR of <C>mx1.mailer.example.com</C> gives the candidates{" "}
+          For example, a PTR of <C>mx1.mailer.example.com</C> gives the candidates{" "}
           <C>mx1.mailer.example.com</C> and <C>mailer.example.com</C>. Without
           a public suffix list the walk stops there: <C>example.com</C> has two
           labels and is never tried.
@@ -339,15 +338,15 @@ export default function Verify() {
           Discovery runs under a hard budget of 10 DNS queries per connection,
           counting the reverse-tree queries, the candidate queries and CNAME
           chain resolution together. A receiver that would go over stops and
-          reports <C>temperror</C>, never <C>none</C> — an attacker must not be
+          reports <C>temperror</C>, never <C>none</C>: an attacker must not be
           able to convert &ldquo;expensive to answer&rdquo; into &ldquo;not
           attested&rdquo;.
         </p>
         <div className={NOTE}>
           <p className={PROSE}>
             <strong>Mode 1 is experimental in this revision.</strong> It binds a
-            prefix to an operator with weaker source authenticity than Mode 2 —
-            a BGP hijack of the prefix defeats it — so give it low reputation
+            prefix to an operator with weaker source authenticity than Mode 2
+            (a BGP hijack of the prefix defeats it), so give it low reputation
             weight until operational experience accrues, and weight Mode 2
             above it. RPKI Route Origin Authorizations covering the attested
             prefixes bound the impact of a hijack.
@@ -471,7 +470,7 @@ export default function Verify() {
             <strong>A stolen key alone buys little.</strong> It can sign only
             for prefixes the operator&rsquo;s separately published policy
             already authorises, and every token must still be presented from
-            inside the prefix it names — replayed from anywhere else it
+            inside the prefix it names. Replayed from anywhere else, it
             produces <C>sworn=fail</C>. Replay from inside the signed prefix
             stays possible for the token&rsquo;s lifetime, so senders should
             keep lifetimes to an hour or less; 24 hours is a hard cap, not a

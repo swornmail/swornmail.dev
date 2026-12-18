@@ -21,7 +21,7 @@ import type { Metadata } from "next";
 // TechArticle schema both read it, so they cannot drift apart.
 const PAGE = {
   path: "/deploy/",
-  title: "Deploy as an operator — SwornMail documentation",
+  title: "Deploy as an operator | SwornMail documentation",
   description:
     "Generate a signing key, generate your DNS records, publish, and verify. Starts in observe-only mode by default.",
 };
@@ -94,7 +94,7 @@ export default function Deploy() {
         </pre>
         <p className={PROSE}>
           The selector is an arbitrary label that lets you rotate keys without
-          downtime — publish a new selector, move traffic to it, then retire the
+          downtime: publish a new selector, move traffic to it, then retire the
           old record. <C>keygen</C> refuses to overwrite an existing key without{" "}
           <C>--force</C>.
         </p>
@@ -154,14 +154,14 @@ export default function Deploy() {
           <p className={PROSE}>
             <strong>You start in testing mode whether you ask to or not.</strong>{" "}
             <C>genrecord</C> emits <C>t=y</C> unless you pass{" "}
-            <C>--testing=false</C>. Leaving observe-only is a deliberate act.
+            <C>--testing=false</C>.
           </p>
         </div>
         <div className={NOTE_FLAG}>
           <p className={PROSE}>
-            <strong>The prefixes you publish are the prefixes you answer for</strong>{" "}
-            — every address in them, including any whose reverse DNS you have
-            delegated. Publish only what you operate directly; see{" "}
+            <strong>The prefixes you publish are the prefixes you answer for.</strong>{" "}
+            That means every address in them, including any whose reverse DNS
+            you have delegated. Publish only what you operate directly; see{" "}
             <a href="/records/#accountability" className={LINK}>
               accountability
             </a>
@@ -186,11 +186,11 @@ export default function Deploy() {
           MTA&rsquo;s addresses, and tells you which operator and unit it
           resolves to. Run it from a machine that can resolve public DNS. If
           you can, sign the zone with DNSSEC: receivers that validate can then
-          rule out a spoofed answer — see{" "}
+          rule out a spoofed answer (see{" "}
           <a href="/verify/#dns" className={LINK}>
             trust in DNS
           </a>
-          .
+          ).
         </p>
 
         <h3 className={H3} id="what-failure-looks-like">
@@ -242,10 +242,11 @@ export default function Deploy() {
         </pre>
         <p className={CAPTION}>
           <C>--policy</C> and <C>--key</C> make <C>verify</C> fully offline.
-          Without them it fetches both records from DNS — the policy first, and
+          Without them it fetches both records from DNS: the policy first, and
           the key only if the policy authorises the token. Tokens last an hour
-          by default. Exit codes: <C>0</C> pass · <C>1</C> fail · <C>2</C>{" "}
-          permerror or usage · <C>3</C> temperror · <C>4</C> none. Scriptable.
+          by default. For scripts, the exit codes are <C>0</C> pass · <C>1</C>{" "}
+          fail · <C>2</C> permerror or usage · <C>3</C> temperror · <C>4</C>{" "}
+          none.
         </p>
         <p className={PROSE}>
           This proves your key and policy work. Presenting tokens over SMTP is
@@ -260,8 +261,8 @@ export default function Deploy() {
           Watch your traffic in testing mode for as long as you like. When the
           results look right, re-run <C>genrecord</C> with{" "}
           <C>--testing=false</C> and publish the updated policy record. That one
-          change is the moment the oath is taken, and it is entirely yours to
-          make — and to reverse, by republishing <C>t=y</C>.
+          change is the moment the oath is taken. It is entirely yours to make,
+          and you can reverse it by republishing <C>t=y</C>.
         </p>
 
         <h2 className={H2} id="receiving">
