@@ -86,7 +86,7 @@ export default function Deploy() {
             selector    2026a{"\n"}
             private key 2026a.key{" "}
             <span className="tok-c">
-              (mode 0600 — keep it secret, back it up)
+              (mode 0600; keep it secret and back it up)
             </span>
             {"\n"}
             public key  dI6VtBXnxGKWqjtrL3rzidPUDEhrKGJXDuVTd3Soco0=
@@ -109,14 +109,14 @@ export default function Deploy() {
             {"      "}--key 2026a.key --prefix 2001:db8:f00::/48 --unit 64
             {"\n\n"}
             Publish these records for mailer.example.com.{"\n\n"}
-            1. key record — the signing key receivers fetch{"\n"}
+            1. key record: the signing key receivers fetch{"\n"}
             {"   "}zone file:{"\n"}
             {"     "}2026a._sworn.mailer.example.com. 3600 IN TXT{" "}
             <span className="tok-k">
               &quot;v=SWORN1; k=ed25519; pk=dI6VtBX…co0=&quot;
             </span>
             {"\n\n"}
-            2. policy record — the prefixes you stand behind{"\n"}
+            2. policy record: the prefixes you stand behind{"\n"}
             {"   "}zone file:{"\n"}
             {"     "}_prefixes._sworn.mailer.example.com. 3600 IN TXT{" "}
             <span className="tok-k">
@@ -124,7 +124,7 @@ export default function Deploy() {
               <span className="tok-f">t=y</span>&quot;
             </span>
             {"\n\n"}
-            3. reverse-tree pointer (optional) — publish in your reverse zone if
+            3. reverse-tree pointer (optional): publish in your reverse zone if
             you{"\n"}
             {"   "}control it; otherwise discovery uses your MTA&apos;s
             forward-confirmed PTR{"\n"}
