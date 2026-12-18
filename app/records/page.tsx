@@ -59,7 +59,12 @@ export default function Records() {
             <a href="/deploy/" className={LINK}>
               Deploy as an operator
             </a>
-            .
+            . To generate them without installing anything, or to check a
+            record you already published, use the{" "}
+            <a href="https://swornmail.com/records/" className={LINK}>
+              records tool
+            </a>
+            ; it runs in your browser and sends nothing anywhere.
           </p>
         </div>
 

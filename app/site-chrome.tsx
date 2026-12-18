@@ -1,3 +1,4 @@
+import { Seal } from "./seal";
 import type { Metadata } from "next";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -235,6 +236,7 @@ export function Footer() {
   return (
     <footer className="border-t border-rule py-10 text-sm text-muted">
       <div className={WRAP}>
+        <Seal id="seal-foot" className="seal seal-foot" detail={false} />
         <p className="max-w-[60ch] text-[0.8125rem]">
           SwornMail is an open protocol, licensed Apache-2.0. These documents
           describe Internet-Draft <C>draft-kafedzhy-swornmail</C>, which is{" "}
