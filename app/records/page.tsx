@@ -384,15 +384,44 @@ export default function Records() {
         </p>
         <div className={NOTE}>
           <p className={PROSE}>
-            <strong>Acceptance tightened within <C>-01</C>.</strong> Three
-            record shapes that early <C>-01</C> implementations accepted are now
-            malformed: a <C>u</C> coarser than a listed prefix, a <C>rua</C>{" "}
-            outside the conservative <C>mailto:</C> form, and any octet outside
-            printable ASCII plus tab. Token bytes are unchanged and every
-            previously published vector still passes unmodified; new record
-            and authorisation vectors were added. <C>sworn genrecord</C> never
-            emitted any of these shapes.
-            If you wrote a record by hand, check it with <C>sworn record</C>.
+            <strong>Acceptance tightened within <C>-01</C>.</strong> These
+            record shapes were accepted by at least one early <C>-01</C>{" "}
+            implementation and are now malformed:
+          </p>
+          <ul className={`${PROSE} mt-4 list-disc space-y-2 pl-[1.1rem]`}>
+            <li>
+              a <C>u</C> coarser than a listed prefix;
+            </li>
+            <li>
+              a <C>rua</C> outside the conservative <C>mailto:</C> form;
+            </li>
+            <li>any octet outside printable ASCII plus tab;</li>
+            <li>
+              a <C>pk</C> that is not canonical base64, or whose 32 octets are
+              not an Ed25519 point;
+            </li>
+            <li>
+              a number in <C>u</C> or a prefix length with a sign or a leading
+              zero (<C>u=+64</C>, <C>u=064</C>, <C>/048</C>);
+            </li>
+            <li>a tag with an empty name (<C>=x</C>);</li>
+            <li>
+              an IPv6 address with an embedded IPv4 address anywhere but the
+              end.
+            </li>
+          </ul>
+          <p className={`${PROSE} mt-4`}>
+            Token bytes are unchanged, every previously published vector still
+            reproduces byte for byte, and new vectors were appended.{" "}
+            <C>sworn genrecord</C> does not emit any of these shapes. If you
+            wrote a record by hand, check it with <C>sworn record</C>. The{" "}
+            <a
+              href="https://github.com/swornmail/spec/blob/main/CHANGELOG.md"
+              className={LINK}
+            >
+              spec changelog
+            </a>{" "}
+            describes each one.
           </p>
         </div>
 

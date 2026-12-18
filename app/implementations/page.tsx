@@ -280,9 +280,18 @@ export default function Implementations() {
           Conformance
         </h2>
         <p className={PROSE}>
-          The <C>-01</C> wire format is frozen. Token bytes, record syntax and
-          the conformance vectors are a public contract with shipped
-          implementations behind them.
+          The <C>-01</C> wire format is frozen: token bytes and the record
+          format do not change, and published vector cases stay byte-identical
+          as new ones are added. Within <C>-01</C>, what verifiers accept has
+          been corrected, for example where two implementations read the same
+          record differently (see the{" "}
+          <a
+            href="https://github.com/swornmail/spec/blob/main/CHANGELOG.md"
+            className={LINK}
+          >
+            spec changelog
+          </a>
+          ).
         </p>
 
         <h3 className={H3} id="vectors">
