@@ -22,9 +22,9 @@ import type { Metadata } from "next";
 // TechArticle schema both read it, so they cannot drift apart.
 const PAGE = {
   path: "/implementations/",
-  title: "Implementations — SwornMail documentation",
+  title: "Implementations | SwornMail documentation",
   description:
-    "Go reference and CLI, independent Rust verifier, Postfix milter, rspamd module, and the conformance vectors that hold them together.",
+    "Go reference and CLI, independent Rust verifier, Postfix milter, rspamd module, and the conformance vectors they share.",
 };
 
 export const metadata: Metadata = pageMetadata(PAGE);
@@ -88,7 +88,7 @@ export default function Implementations() {
           </tr>
           <tr>
             <th scope="row">Draft, threat model, vectors</th>
-            <td>—</td>
+            <td>n/a</td>
             <td>
               <a href="https://github.com/swornmail/spec" className={LINK}>
                 swornmail/spec
@@ -98,7 +98,7 @@ export default function Implementations() {
         </Table>
 
         <h2 className={H2} id="go">
-          Go — reference implementation
+          Go: reference implementation
         </h2>
         <pre className="code-block my-4">
           <code>
@@ -224,7 +224,7 @@ export default function Implementations() {
           <C>policy.observed</C>. A testing-mode operator is reported as{" "}
           <C>sworn=none policy.testing=y policy.wouldbe=pass</C>, never as a
           pass. It strips inbound AR fields at the trust boundary, and it is{" "}
-          <strong>strictly fail-open</strong> — it never rejects a message.
+          <strong>strictly fail-open</strong>: it never rejects a message.
           Setup:{" "}
           <a href="/milter/" className={LINK}>
             receive with Postfix
@@ -236,19 +236,19 @@ export default function Implementations() {
             <strong>A milter cannot carry Mode 2.</strong> Milters see the SMTP
             conversation but cannot extend it: they cannot advertise an EHLO
             keyword or take a new SMTP verb. Mode 2 needs an MTA that speaks the extension, or a
-            proxy in front. This is a real limitation, not an oversight.
+            proxy in front.
           </p>
         </div>
 
         <h2 className={H2} id="rust">
-          Rust — independent verifier
+          Rust: independent verifier
         </h2>
         <p className={PROSE}>
-          Written from the draft rather than ported from the Go code, which is
-          the entire point: an implementation derived from another
-          implementation cannot detect that the draft is ambiguous. Writing it
-          independently surfaced three real draft/implementation contradictions
-          before the format was frozen.
+          Written from the draft, not ported from the Go code. An
+          implementation derived from another implementation cannot detect
+          that the draft is ambiguous. Writing this one independently surfaced
+          three draft/implementation contradictions before the format was
+          frozen.
         </p>
         <p className={`${PROSE} mt-4`}>
           From 0.2, <C>verify</C> takes the policy record as well as the key and
@@ -260,14 +260,14 @@ export default function Implementations() {
         </p>
 
         <h2 className={H2} id="rspamd">
-          Lua — rspamd module
+          Lua: rspamd module
         </h2>
         <p className={PROSE}>
           A self-contained rspamd module for Mode 1, informational by default
           and fail-open: every symbol scores zero until you give it weight. It
           reports testing-mode operators as <C>SWORN_TESTING</C> and emits both{" "}
           <C>policy.unit</C> and <C>policy.observed</C>. Its protocol logic
-          makes no rspamd calls — the resolver is injected — so it runs under
+          makes no rspamd calls (the resolver is injected), so it runs under
           plain Lua and can be driven by the differential harness. Setup:{" "}
           <a href="/rspamd/" className={LINK}>
             receive with rspamd
@@ -289,7 +289,7 @@ export default function Implementations() {
           Test vectors
         </h3>
         <p className={PROSE}>
-          123 vectors — 74 token, 39 record and 10 policy-authorisation cases —
+          123 vectors (74 token, 39 record and 10 policy-authorisation cases),
           published at{" "}
           <a
             href="https://github.com/swornmail/spec/tree/main/test-vectors"
@@ -324,12 +324,11 @@ export default function Implementations() {
         </pre>
         <p className={PROSE}>
           Both report <strong>zero divergences</strong>. The token corpus size
-          is a parameter — <C>--fuzz</C> defaults to 3000, giving 3,155 cases —
-          so the figure is reproducible rather than a marketing number. The
-          record corpus is fixed at 266 cases: 243 policy records and 23
-          source-eligibility checks. Run the token harness larger; the
-          divergence count should stay at zero. If it does not, that is a bug
-          worth reporting.
+          is a parameter: <C>--fuzz</C> defaults to 3000, which gives 3,155
+          cases, so you can reproduce the figure. The record corpus is fixed at
+          266 cases: 243 policy records and 23 source-eligibility checks. Run
+          the token harness larger and the divergence count should stay at
+          zero. If it does not, please report it as a bug.
         </p>
         <div className={NOTE}>
           <p className={PROSE}>
@@ -347,9 +346,9 @@ export default function Implementations() {
             the draft
           </a>
           , not from this site and not from an existing implementation. Then run
-          the vectors. If you disagree with a vector, that is worth an issue —
-          it means either the draft is ambiguous or a vector is wrong, and both
-          are defects worth fixing before anyone else hits them.
+          the vectors. If you disagree with a vector, please open an issue.
+          Either the draft is ambiguous or the vector is wrong, and both are
+          defects to fix before anyone else hits them.
         </p>
       </DocShell>
       <Footer />

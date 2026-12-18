@@ -22,7 +22,7 @@ import type { Metadata } from "next";
 // TechArticle schema both read it, so they cannot drift apart.
 const PAGE = {
   path: "/records/",
-  title: "DNS records — SwornMail documentation",
+  title: "DNS records | SwornMail documentation",
   description:
     "The SwornMail key record and policy record: every tag, whether it is required, and what makes a record malformed.",
 };
@@ -55,7 +55,7 @@ export default function Records() {
           <p className={PROSE}>
             You do not have to hand-write these. <C>sworn genrecord</C> emits
             both, in zone-file and DNS-panel form, and validates every rule on
-            this page before printing anything — see{" "}
+            this page before printing anything. See{" "}
             <a href="/deploy/" className={LINK}>
               Deploy as an operator
             </a>
@@ -175,9 +175,9 @@ export default function Records() {
           Policy record
         </h2>
         <p className={PROSE}>
-          Published once per operator. It enumerates the attested prefixes — for
-          Mode 1 discovery, for Mode 2 authorisation, and for third-party audit
-          — and carries the operator-wide policy tags.
+          Published once per operator. It enumerates the attested prefixes,
+          which are used for Mode 1 discovery, Mode 2 authorisation and
+          third-party audit, and carries the operator-wide policy tags.
         </p>
         <pre className="code-block my-4">
           <code>
@@ -224,10 +224,10 @@ export default function Records() {
             <td>
               Reputation unit: the prefix length you ask receivers to aggregate
               at. It must be no shorter than every prefix in <C>p</C> and no
-              longer than 64 — with only /48s in <C>p</C>, anything from 48 to 64. A
+              longer than 64. With only /48s in <C>p</C>, that is anything from 48 to 64. A
               value outside that range makes the record{" "}
               <strong>malformed</strong> rather than being silently clamped, so
-              you see the error instead of quietly getting different behaviour
+              you see the error instead of getting different behaviour
               than you asked for. Every Mode 2 token you issue must carry this
               same unit; an operator needing several granularities uses a
               separate operator domain for each.
@@ -267,11 +267,11 @@ export default function Records() {
           <C>u</C>, <C>t</C> and <C>rua</C> apply to both deployment modes.{" "}
           <C>u</C> is a request: receivers scope consequences to the connecting
           address&rsquo;s /64 unless they hold independent evidence of wider
-          control — see{" "}
+          control (see{" "}
           <a href="/verify/#on-pass" className={LINK}>
             reputation semantics
           </a>
-          .
+          ).
         </p>
 
         <h3 className={H3} id="accountability">
@@ -294,17 +294,17 @@ export default function Records() {
           receivers report{" "}
           <C>sworn=none policy.testing=y policy.wouldbe=pass</C> instead of{" "}
           <C>pass</C>; a failure is still reported as a failure. You stake no
-          reputation in either direction — not credit, not blame — and can
+          reputation in either direction, for credit or for blame, and can
           watch how your traffic would be classified before accepting
           accountability for anything.
         </p>
         <div className={NOTE_FLAG}>
           <p className={PROSE}>
-            <strong>This is enforced, not advisory.</strong> A testing-mode
-            operator reported as <C>sworn=pass</C> is a conformance bug: it
-            would let a receiver mistake a testing deployment for a committed
-            one, which makes the on-ramp a trap. The reference implementations
-            treat it as such.
+            <strong>Reporting it as a pass is a conformance bug.</strong> A
+            testing-mode operator reported as <C>sworn=pass</C> would let a
+            receiver mistake a testing deployment for a committed one, and
+            testing mode would no longer be safe to try. The reference
+            implementations treat it as a bug.
           </p>
         </div>
         <p className={PROSE}>
@@ -340,7 +340,7 @@ export default function Records() {
           Parsing rules
         </h2>
         <p className={PROSE}>
-          These are the rules that decide whether a record is usable at all.
+          These rules decide whether a record is usable at all.
           Most of them exist so that an operator error surfaces as an error
           rather than as a silently different policy.
         </p>
@@ -353,9 +353,9 @@ export default function Records() {
             A repeated tag name makes the record <strong>malformed</strong>.
           </li>
           <li>
-            A record may contain only printable US-ASCII (octets 0x20–0x7E) and
-            horizontal tab. Anything else — CR, LF, NUL, DEL, or a non-ASCII
-            space such as U+00A0 — makes it <strong>malformed</strong>.
+            A record may contain only printable US-ASCII (octets 0x20 to 0x7E) and
+            horizontal tab. Anything else (CR, LF, NUL, DEL, or a non-ASCII
+            space such as U+00A0) makes it <strong>malformed</strong>.
           </li>
           <li>
             Whitespace means space and tab, nothing else. It is stripped around
@@ -378,7 +378,7 @@ export default function Records() {
         </ul>
         <p className={CAPTION}>
           The character rules are stated as octets on purpose: what counts as
-          &ldquo;whitespace&rdquo; is exactly where independent parsers quietly
+          &ldquo;whitespace&rdquo; is exactly where independent parsers tend to
           disagree, and a disagreement here would be a disagreement about a
           security decision.
         </p>
@@ -401,8 +401,8 @@ export default function Records() {
           Prefix constraints
         </h2>
         <p className={PROSE}>
-          Every prefix in <C>p=</C> must be canonical — masked, with no host
-          bits set — and within the ranges the protocol admits. A non-canonical
+          Every prefix in <C>p=</C> must be canonical (masked, with no host
+          bits set) and within the ranges the protocol admits. A non-canonical
           or out-of-range prefix yields <C>permerror</C>; it is not adjusted for
           you.
         </p>
@@ -445,7 +445,7 @@ export default function Records() {
         <p className={PROSE}>
           CNAMEs are permitted at both the <C>&lt;selector&gt;._sworn</C> and{" "}
           <C>_prefixes._sworn</C> labels, so key or prefix management can be
-          delegated to a third party — the ESP case.
+          delegated to a third party, such as an ESP.
         </p>
         <div className={NOTE_FLAG}>
           <p className={PROSE}>

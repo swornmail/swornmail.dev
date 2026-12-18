@@ -21,7 +21,7 @@ import type { Metadata } from "next";
 // TechArticle schema both read it, so they cannot drift apart.
 const PAGE = {
   path: "/rspamd/",
-  title: "Receive with rspamd — SwornMail documentation",
+  title: "Receive with rspamd | SwornMail documentation",
   description:
     "Add the SwornMail module to rspamd: install it, turn it on, make sure forged results are removed, and read the symbols and results it adds to inbound mail.",
 };
@@ -250,9 +250,9 @@ export default function Rspamd() {
             <strong>Every inbound result goes, not only forged ones.</strong>{" "}
             Unlike the Postfix milter, which removes only fields that could
             claim your id, this deletes other domains&rsquo; results too, and
-            any written by an MTA of yours in front of rspamd. For trust, that
-            is the safe direction. If something downstream relies on those
-            results, it won&rsquo;t see them any more.
+            any written by an MTA of yours in front of rspamd. Deleting too much
+            is safe for trust; the cost is that anything downstream relying on
+            those results won&rsquo;t see them any more.
           </p>
         </div>
         <div className={NOTE_FLAG}>
@@ -266,8 +266,8 @@ export default function Rspamd() {
           </p>
         </div>
         <p className={PROSE}>
-          So whatever acts on the result needs two things to be true, not
-          one: the field carries your authserv-id, and rspamd scanned the
+          Whatever acts on the result needs two things to be
+          true: the field carries your authserv-id, and rspamd scanned the
           message. The field cannot show the second. A forged{" "}
           <C>mx.example.com; sworn=pass</C> that arrives during an outage is,
           byte for byte, what the module would have written.
@@ -302,14 +302,14 @@ export default function Rspamd() {
             evidence, message by message, that the mail came through a
             service where rspamd runs as a milter. The message cannot supply
             it: the module marks a message only with the result field, which
-            a sender can write too. What can is the route. Feed that filter
+            a sender can write too. The route can. Feed that filter
             only from services you have checked (
             <C>postconf -P | grep milters</C> lists the ones that override
             the setting), and have it treat a <C>sworn</C> result on mail
             from any other route as <C>none</C>.
           </li>
           <li>
-            <strong>Or leave no gap.</strong> The gap exists only when Postfix
+            <strong>Or defer mail rspamd cannot scan.</strong> The gap exists only when Postfix
             accepts mail it could not hand to rspamd. If your rspamd milter
             entry defers mail instead, nothing is delivered unscanned and no
             forged field gets through this way. That is a decision about your
@@ -498,7 +498,7 @@ export default function Rspamd() {
           Mode 1 attests IPv6 space only. A pass names the operator and both
           prefixes, as in the mailbox example above. Key reputation on{" "}
           <C>policy.op</C> and <C>policy.observed</C>, the /64 this connection
-          actually came from. <C>policy.unit</C> is what the operator asked
+          came from. <C>policy.unit</C> is what the operator asked
           for, which is a claim. The full rules are in{" "}
           <a href="/verify/#semantics" className={LINK}>
             reputation semantics
@@ -556,7 +556,7 @@ export default function Rspamd() {
           need an eleventh lookup, gives <C>temperror</C>, never{" "}
           <C>none</C>: the tenth is still made, and its answer can still
           confirm an operator. That way a sender&rsquo;s attestation can&rsquo;t be erased by breaking their DNS. A record
-          that simply isn&rsquo;t there gives <C>none</C>.
+          that isn&rsquo;t there gives <C>none</C>.
         </p>
 
         <h2 className={H2} id="limits">

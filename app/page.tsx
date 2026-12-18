@@ -14,7 +14,7 @@ import {
 } from "./site-chrome";
 
 export const metadata = {
-  title: "SwornMail documentation — IPv6 prefix attestation for SMTP",
+  title: "SwornMail documentation: IPv6 prefix attestation for SMTP",
   description:
     "What SwornMail is, what it does not do, and where to go next: record format, verification, deployment, implementations.",
 };
@@ -70,10 +70,10 @@ export default function Home() {
         <p className={`${PROSE} mt-4`}>
           A receiver, at connection time and before message data, establishes
           which operator is accountable for the connecting address and confirms
-          the address really falls inside a prefix that operator attested. On{" "}
+          the address falls inside a prefix that operator attested. On{" "}
           <C>sworn=pass</C> it keys reputation on{" "}
-          <C>(operator domain, observed /64)</C> — the connecting
-          address&rsquo;s own /64 — rather than on an individual address, and
+          <C>(operator domain, observed /64)</C>, the connecting
+          address&rsquo;s own /64, rather than on an individual address. It
           widens that only with independent evidence that the operator controls
           more. See{" "}
           <a href="/verify/#on-pass" className={LINK}>
@@ -95,17 +95,13 @@ export default function Home() {
           <strong>Mode 2, signed token.</strong> An SMTP extension carries a
           compact COSE-signed token verified statelessly at connection time,
           for stronger source authenticity. It requires software that speaks
-          the extension — notably, a milter cannot advertise it, because
-          milters can watch the SMTP conversation but cannot extend it.
+          the extension. A milter cannot advertise it, because milters can
+          watch the SMTP conversation but cannot extend it.
         </p>
 
         <h2 className={H2} id="what-it-does-not-do">
           What it deliberately does not do
         </h2>
-        <p className={PROSE}>
-          Reading this list first will save you time, because several of these
-          are the first thing people assume SwornMail is for.
-        </p>
         <ul className={`${PROSE} mt-4 list-disc space-y-2 pl-[1.1rem]`}>
           <li>
             <strong>It does not authenticate messages.</strong> That is DKIM&rsquo;s
@@ -133,8 +129,8 @@ export default function Home() {
             <strong>It never makes treatment worse.</strong> Absence or failure
             of SwornMail must not be treated as worse than a receiver&rsquo;s
             existing default for unattested IPv6, for reputation or for
-            delivery. A failed verification identifies no accountable party —
-            see{" "}
+            delivery. A failed verification identifies no accountable party.
+            See{" "}
             <a href="/verify/#semantics" className={LINK}>
               reputation semantics
             </a>
@@ -226,7 +222,7 @@ export default function Home() {
             <a href="https://github.com/swornmail/spec" className={LINK}>
               the Internet-Draft
             </a>{" "}
-            disagree, the draft is correct and the page is a bug —{" "}
+            disagree, the draft is correct and the page has a bug:{" "}
             <a
               href="https://github.com/swornmail/spec/issues"
               className={LINK}

@@ -21,7 +21,7 @@ import type { Metadata } from "next";
 // TechArticle schema both read it, so they cannot drift apart.
 const PAGE = {
   path: "/milter/",
-  title: "Receive with Postfix — SwornMail documentation",
+  title: "Receive with Postfix | SwornMail documentation",
   description:
     "Run the reference milter next to Postfix: install it, point Postfix at it, keep it fail-open, and read the results it adds to inbound mail.",
 };
@@ -315,7 +315,7 @@ export default function Milter() {
         </pre>
         <p className={PROSE}>
           Key reputation on <C>policy.op</C> and <C>policy.observed</C>, the /64
-          this connection actually came from. <C>policy.unit</C> is what the
+          this connection came from. <C>policy.unit</C> is what the
           operator asked for, which is a claim. The full rules are in{" "}
           <a href="/verify/#semantics" className={LINK}>
             reputation semantics
@@ -363,8 +363,8 @@ export default function Milter() {
           </p>
         </div>
         <p className={PROSE}>
-          So whatever acts on the result needs two things to be true, not
-          one: the field carries your authserv-id, and the message went
+          Whatever acts on the result needs two things to be
+          true: the field carries your authserv-id, and the message went
           through the milter. The field cannot show the second. A forged{" "}
           <C>mx.example.com; sworn=pass</C> that arrives during an outage is,
           byte for byte, what the milter would have written, and a sender
@@ -399,8 +399,8 @@ export default function Milter() {
             evidence, message by message, that the mail came in through a
             service the milter is on. The message cannot supply it: the
             milter adds only the result field, which a sender can write too,
-            and it keeps no log of the messages it handled. What can is the
-            route. Check which services override the setting (
+            and it keeps no log of the messages it handled. The route
+            can. Check which services override the setting (
             <C>postconf -P | grep milters</C>), feed the consumer only from
             services the milter is on, and have it treat a <C>sworn</C>{" "}
             result on mail from any other route as <C>none</C>.
@@ -436,7 +436,7 @@ export default function Milter() {
           <C>temperror</C>, never <C>none</C>: the tenth is still asked, and
           its answer can still confirm an operator. That way a
           sender&rsquo;s attestation can&rsquo;t be erased by breaking their
-          DNS. A record that simply isn&rsquo;t there gives <C>none</C>.
+          DNS. A record that isn&rsquo;t there gives <C>none</C>.
         </p>
         <div className={NOTE}>
           <p className={PROSE}>
