@@ -1,3 +1,4 @@
+import { Seal } from "./seal";
 import {
   Masthead,
   DocShell,
@@ -30,16 +31,20 @@ export default function Home() {
       </a>
       <Masthead />
       <DocShell current="/">
+        <div className="overview-head relative">
+        <Seal id="seal-intro" className="seal seal-intro" />
         <p className={LABEL}>Overview</p>
         <h1 className="mb-4 text-[2rem] font-semibold leading-tight tracking-[-0.015em]">
           SwornMail
         </h1>
         <p className={LEDE}>
-          An operator publishes a signed, verifiable claim that a range of IPv6
-          address space is one accountable entity, staked on their domain name.
+          An operator publishes, in DNS, a claim that a range of IPv6 address
+          space is one accountable entity, staked on their domain name; in the
+          optional token mode, each connection also carries a signed token.
           Receivers get a stable reputation key instead of 2<sup>64</sup>
           &nbsp;addresses they cannot reason about.
         </p>
+        </div>
 
         <div className={NOTE_FLAG}>
           <p className={PROSE}>
@@ -68,9 +73,11 @@ export default function Home() {
           they ask to be judged.
         </p>
         <p className={`${PROSE} mt-4`}>
-          A receiver, at connection time and before message data, establishes
-          which operator is accountable for the connecting address and confirms
-          the address falls inside a prefix that operator attested. On{" "}
+          A receiver establishes which operator is accountable for the
+          connecting address and confirms the address falls inside a prefix
+          that operator attested. The protocol lets it do this at connection
+          time, before message data; the Postfix milter and the rspamd module
+          evaluate once the message has arrived. On{" "}
           <C>sworn=pass</C> it keys reputation on{" "}
           <C>(operator domain, observed /64)</C>, the connecting
           address&rsquo;s own /64, rather than on an individual address. It

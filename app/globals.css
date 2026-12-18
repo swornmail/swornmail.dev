@@ -1,5 +1,30 @@
 @import "tailwindcss";
 
+/* The seal's three faces, self-hosted (font-src 'self'). They are used only
+   by the seal's lettering, so the page text keeps the system stack and a
+   browser downloads these only where a seal is drawn. */
+@font-face {
+  font-family: "Charis SIL";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/charis-sil-700-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/fira-sans-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fira Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/fira-mono-400-latin.woff2") format("woff2");
+}
+
 /* ---------------------------------------------------------------------------
    Design tokens.
 
@@ -203,4 +228,60 @@ html:not(.js) .theme-toggle {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   The seal, shared with swornmail.com. On the overview it is a watermark:
+   large, tilted, low contrast, behind the top-right of the opening, and only
+   where there is room beside the text. In the footer it is small and solid.
+   --------------------------------------------------------------------------- */
+.seal-ring {
+  font-family: "Fira Sans", var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.seal-micro {
+  font-family: "Fira Sans", var(--font-sans);
+  font-size: 6.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.seal-name {
+  font-family: "Charis SIL", Georgia, serif;
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.seal-small {
+  font-family: "Fira Mono", var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+}
+.seal-intro {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .seal-intro {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    top: -2rem;
+    right: 0;
+    width: clamp(15rem, 22vw, 20rem);
+    color: var(--color-accent);
+    opacity: 0.16;
+    transform: rotate(-12deg);
+    pointer-events: none;
+  }
+  .overview-head > :not(.seal) {
+    position: relative;
+    z-index: 1;
+  }
+}
+.seal-foot {
+  display: block;
+  width: 4rem;
+  margin-bottom: 1.25rem;
+  color: var(--color-accent);
 }
